@@ -35,3 +35,18 @@ Welcome to the Calculator wiki!
 	</div>
 </body>
 </html>
+var btns = document.querySelectorAll("button");
+var display = document.querySelector("#display");
+
+for (var i = 0; i < btns.length; i++) {
+	btns[i].addEventListener("click", function() {
+		if (this.id === "btnClear") {
+			display.value = "";
+		} else if (this.id === "btnEqual") {
+			display.value = eval(display.value);
+		} else {
+			display.value += this.textContent;
+		}
+	});
+}
+
